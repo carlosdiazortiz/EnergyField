@@ -1,0 +1,15 @@
+# Dépendances Node.js (lourdes et régénérées via npm install)
+node_modules/
+
+# Fichiers compilés
+dist/
+build/
+
+# Variables d'environnement sensibles
+.env
+.env.local
+
+# Fichiers système Windows / Éditeurs
+.DS_Store
+Thumbs.db
+.vscode/

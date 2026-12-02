@@ -1,0 +1,33 @@
+name: CI - Tests & Build
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Récupération du code
+        uses: actions/checkout@v4
+
+      - name: Installation de Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Installation et tests Backend
+        working-directory: ./backend
+        run: |
+          npm ci
+          npm run build
+          npm test
+
+      - name: Installation et build Frontend React/TS
+        working-directory: ./frontend
+        run: |
+          npm ci
+          npm run build

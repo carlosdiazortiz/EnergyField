@@ -1,0 +1,37 @@
+
+
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: energyfield_db
+    environment:
+      POSTGRES_USER: dev_user
+      POSTGRES_PASSWORD: dev_password
+      POSTGRES_DB: energyfield
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./database/init.sql:/docker-entrypoint-initdb.d/init.sql
+
+  api:
+    build: ./backend
+    container_name: energyfield_api
+    ports:
+      - "3000:3000"
+    environment:
+      DATABASE_URL: postgres://dev_user:dev_password@db:5432/energyfield
+      JWT_SECRET: super_secret_key_for_dev
+    depends_on:
+      - db
+
+  frontend:
+    build: ./frontend
+    container_name: energyfield_web
+    ports:
+      - "5173:5173"
+    depends_on:
+      - api
+
+volumes:
+  pgdata:
