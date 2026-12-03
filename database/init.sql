@@ -55,3 +55,17 @@ CREATE TABLE interventions (
     client_signature_url TEXT,
     status VARCHAR(20) CHECK (status IN ('PLANIFIEE', 'EN_COURS', 'TERMINEE')) DEFAULT 'PLANIFIEE'
 );
+
+-- Données de test (le mot de passe haché correspond à "Password123!")
+INSERT INTO users (email, password_hash, full_name, role) VALUES
+('affaires@fauche-demo.fr', '$2b$10$EixZaYVK1fsbw1ZfbX3OXePaWxn96p36WQoeG6Lruj3vjPGga31lW', 'Sophie Martin (Chargée d''affaires)', 'CHARGE_AFFAIRES'),
+('tech@fauche-demo.fr', '$2b$10$EixZaYVK1fsbw1ZfbX3OXePaWxn96p36WQoeG6Lruj3vjPGga31lW', 'Lucas Bernard (Technicien)', 'TECHNICIEN');
+
+INSERT INTO clients (company_name, address, contact_email) VALUES
+('Usine Agroalimentaire Occitanie', 'Zone Industrielle Nord, 82000 Montauban', 'maintenance@agro-occitanie.fr'),
+('Centre Logistique Tarn-et-Garonne', '45 Avenue de l''Europe, 82000 Montauban', 'direction@logistique82.fr');
+
+INSERT INTO materials (reference, label, unit_price, stock_quantity) VALUES
+('DISJ-32A', 'Disjoncteur différentiel 32A Tetra', 145.50, 25),
+('CAB-5G16', 'Câble électrique R2V 5G16mm² (au mètre)', 12.80, 500),
+('ARM-TGBT', 'Armoire électrique industrielle TGBT', 1890.00, 4);
