@@ -22,12 +22,12 @@ jobs:
       - name: Installation et tests Backend
         working-directory: ./backend
         run: |
-          npm ci
+          npm install
           npm run build
           npm test
 
       - name: Installation et build Frontend React/TS
         working-directory: ./frontend
         run: |
-          npm ci
+          npm install
           npm run build
