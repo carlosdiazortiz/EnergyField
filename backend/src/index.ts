@@ -8,7 +8,13 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-const pool = new Pool({ connectionString: process.env.DATABASE_URL });
+const pool = new Pool({
+  connectionString: process.env.DATABASE_URL,
+  ssl: process.env.DATABASE_URL?.includes('supabase')
+    ? { rejectUnauthorized: false }
+    : false,
+});
+
 const JWT_SECRET = process.env.JWT_SECRET || 'super_secret_key_for_dev';
 
 // Typage TypeScript pour l'utilisateur authentifié

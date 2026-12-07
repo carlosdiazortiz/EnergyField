@@ -1,5 +1,7 @@
 import React, { useEffect, useState } from 'react';
 
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000';
+
 interface Client { id: number; company_name: string; address: string; }
 interface Material { id: number; reference: string; label: string; unit_price: string; }
 interface Quote { id: number; quote_number: string; company_name: string; total_ht: string; status: string; }
@@ -19,9 +21,9 @@ export function BureauDevis({ token }: { token: string }) {
 
   const loadData = async () => {
     const [resClients, resMat, resQuotes] = await Promise.all([
-      fetch('http://localhost:3000/api/clients', { headers }),
-      fetch('http://localhost:3000/api/materials', { headers }),
-      fetch('http://localhost:3000/api/quotes', { headers }),
+      fetch(`${API_URL}/api/clients`, { headers }),
+      fetch(`${API_URL}/api/materials`, { headers }),
+      fetch(`${API_URL}/api/quotes`, { headers }),
     ]);
     const c = await resClients.json();
     const m = await resMat.json();
@@ -47,7 +49,7 @@ export function BureauDevis({ token }: { token: string }) {
 
   const submitQuote = async () => {
     if (!selectedClient || cart.length === 0) return;
-    const res = await fetch('http://localhost:3000/api/quotes', {
+    const res = await fetch(`${API_URL}/api/quotes`, {
       method: 'POST',
       headers,
       body: JSON.stringify({ client_id: selectedClient, items: cart }),

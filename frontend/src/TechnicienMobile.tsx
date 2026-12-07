@@ -1,5 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000';
+
 interface Intervention {
   id: number;
   scheduled_date: string;
@@ -25,7 +27,7 @@ export function TechnicienMobile({ token }: { token: string }) {
   const headers = { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` };
 
   const loadInterventions = async () => {
-    const res = await fetch('http://localhost:3000/api/interventions', { headers });
+    const res = await fetch(`${API_URL}/api/interventions`, { headers });
     const data = await res.json();
     setInterventions(data);
     if (selected) {
@@ -39,7 +41,7 @@ export function TechnicienMobile({ token }: { token: string }) {
   // Valider la checklist sécurité
   const validateSafety = async () => {
     if (!selected || !checks.epi || !checks.consignation || !checks.balisage) return;
-    await fetch(`http://localhost:3000/api/interventions/${selected.id}/safety`, {
+    await fetch(`${API_URL}/api/interventions/${selected.id}/safety`, {
       method: 'PATCH',
       headers,
     });
@@ -85,7 +87,7 @@ export function TechnicienMobile({ token }: { token: string }) {
   const submitSignature = async () => {
     if (!selected || !canvasRef.current) return;
     const signatureDataUrl = canvasRef.current.toDataURL('image/png');
-    await fetch(`http://localhost:3000/api/interventions/${selected.id}/complete`, {
+    await fetch(`${API_URL}/api/interventions/${selected.id}/complete`, {
       method: 'PATCH',
       headers,
       body: JSON.stringify({ signature: signatureDataUrl }),

@@ -3,6 +3,8 @@ import ReactDOM from 'react-dom/client';
 import { BureauDevis } from './BureauDevis';
 import { TechnicienMobile } from './TechnicienMobile';
 
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000';
+
 
 
 interface User {
@@ -20,7 +22,7 @@ function App() {
   const handleLogin = async (email: string, password: string) => {
     setError('');
     try {
-      const res = await fetch('http://localhost:3000/api/auth/login', {
+      const res = await fetch(`${API_URL}/api/auth/login`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email, password }),
